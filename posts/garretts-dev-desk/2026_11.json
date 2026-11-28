@@ -228,7 +228,17 @@
       }
     ],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "posted_at": "2026-11-28T21:43:53.672Z",
+    "threads_posts": [
+      {
+        "text": "Your sales numbers only tell half the story.\n\nRevenue shows what a business generated, but understanding employee contributions, product performance, and location results adds important context. Those details can help explain what's happening across the organization.\n\nMy Workforce Performance & Sales Activity Power BI Kit brings these perspectives together in three editable dashboard pages: https://garrettsdevdesk.etsy.com/listing/4595444828/power-bi-sales-performance-dashboard",
+        "threads_creation_id": "18139786414792961",
+        "threads_post_id": "17966723196218388",
+        "posted_at": "2026-11-28T21:43:53.672Z"
+      }
+    ],
+    "error": null
   },
   {
     "id": "pbi-workforce-performance-02",
@@ -241,7 +251,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "posted_at": "2026-11-28T21:44:05.204Z",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "A revenue total becomes more useful when you can see what contributed to it.\n\nSales targets, gross profit, and employee activity provide additional perspectives on performance. Reviewing these measures together helps you understand results beyond the headline number.\n\nTry looking at your latest sales report and asking three questions: How are we performing against targets? What does profitability look like? Where are employees contributing most?",
+        "threads_creation_id": "18139786552792961",
+        "threads_post_id": "18100349348673234",
+        "posted_at": "2026-11-28T21:44:02.202Z"
+      }
+    ],
+    "error": null
   },
   {
     "id": "pbi-field-performance-01",
