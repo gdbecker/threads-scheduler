@@ -304,7 +304,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "posted_at": "2026-11-29T21:44:25.243Z",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "Before digging into individual field jobs, it helps to understand the bigger picture.\n\nCompletion rates, productivity, repeat work, and performance against targets can reveal different aspects of how a field operation is running. Reviewing them together gives managers a more useful starting point.\n\nTry choosing four measures for a weekly field team overview. Make sure they cover output, efficiency, quality, and progress toward expectations.",
+        "threads_creation_id": "18139932592792961",
+        "threads_post_id": "18101761139449394",
+        "posted_at": "2026-11-29T21:44:22.241Z"
+      }
+    ],
+    "error": null
   },
   {
     "id": "pbi-bd-pipeline-01",
