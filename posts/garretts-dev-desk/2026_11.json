@@ -334,7 +334,17 @@
       }
     ],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "posted_at": "2026-11-30T16:46:53.369Z",
+    "threads_posts": [
+      {
+        "text": "A full business development pipeline doesn't always mean a healthy pipeline.\n\nA large total opportunity value can look encouraging, but it doesn't explain how likely those opportunities are to close or how much business has actually been won. The details behind the total matter.\n\nMy Business Development Performance Power BI Kit helps explore that broader picture: https://garrettsdevdesk.etsy.com/listing/4595453904/power-bi-business-development-dashboard",
+        "threads_creation_id": "18140034784792961",
+        "threads_post_id": "17923714002456702",
+        "posted_at": "2026-11-30T16:46:53.369Z"
+      }
+    ],
+    "error": null
   },
   {
     "id": "pbi-bd-pipeline-02",
