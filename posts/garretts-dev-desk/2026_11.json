@@ -357,6 +357,8 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "status": "error",
+    "error_at": "2026-12-01T04:41:22.701Z",
+    "error": "Threads API error: {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 30-Nov-26 08:52:15 PST. The current time is Monday, 30-Nov-26 20:41:22 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEl9H8S1cNAtxCyyIxehZu1\"}}"
   }
 ]
