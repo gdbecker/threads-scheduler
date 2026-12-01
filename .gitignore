@@ -1,2 +1,25 @@
-node_modules
+
+# Node.js dependencies
+node_modules/
+
+# Local environment variables and credentials
 .env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+
+# macOS system files
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
+
+# Test coverage
+coverage/

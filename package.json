@@ -1,15 +1,18 @@
 {
   "name": "threads-scheduler",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "Automated multi-account Threads content scheduler with GitHub Actions, media publishing, Eastern time scheduling safeguards, and automatic access token renewal.",
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
   },
   "scripts": {
     "post:due": "node scripts/post_due_threads.mjs",
+    "post:dry-run": "DRY_RUN=true GITHUB_EVENT_NAME=workflow_dispatch node scripts/post_due_threads.mjs",
     "tokens:get": "node scripts/get_threads_token.mjs",
-    "tokens:refresh": "node scripts/refresh_threads_tokens.mjs"
+    "tokens:refresh": "node scripts/refresh_threads_tokens.mjs",
+    "check:syntax": "node --check scripts/post_due_threads.mjs && node --check scripts/refresh_threads_tokens.mjs && node --check scripts/get_threads_token.mjs"
   },
   "dependencies": {
     "glob": "^11.0.0"

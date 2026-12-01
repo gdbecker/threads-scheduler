@@ -1,29 +1,105 @@
+
 name: Refresh Threads Tokens
 
 on:
   schedule:
-    - cron: "0 10 1 * *"
+    # Every Sunday at 10:17 AM UTC
+    # 5:17 AM EST / 6:17 AM EDT
+    - cron: "17 10 * * 0"
+
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: threads-token-refresh
+  cancel-in-progress: false
 
 jobs:
   refresh-threads-tokens:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-
-    env:
-      THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN: ${{ secrets.THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN }}
-      THREADS_EDGE_STUDIO_ACCESS_TOKEN: ${{ secrets.THREADS_EDGE_STUDIO_ACCESS_TOKEN }}
+    timeout-minutes: 10
 
     steps:
+      # ----------------------------------------
+      # Log workflow execution details
+      # ----------------------------------------
+      - name: Log refresh execution details
+        env:
+          TRIGGER_EVENT: ${{ github.event_name }}
+          TRIGGER_CRON: ${{ github.event.schedule }}
+          RUN_BRANCH: ${{ github.ref_name }}
+          RUN_COMMIT: ${{ github.sha }}
+        run: |
+          echo "Threads token refresh started."
+          echo "Trigger: $TRIGGER_EVENT"
+          echo "Cron: $TRIGGER_CRON"
+          echo "Branch: $RUN_BRANCH"
+          echo "Commit: $RUN_COMMIT"
+          echo "UTC: $(date -u)"
+          echo "Eastern: $(TZ=America/New_York date)"
+
+      # ----------------------------------------
+      # Checkout repository
+      # ----------------------------------------
       - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/checkout@v7
         with:
-          node-version: "22"
+          ref: main
+          persist-credentials: false
 
+      # ----------------------------------------
+      # Setup Node.js
+      # ----------------------------------------
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      # ----------------------------------------
+      # Install dependencies
+      # ----------------------------------------
       - name: Install dependencies
         run: npm install
 
+      # ----------------------------------------
+      # Verify GitHub CLI availability
+      # ----------------------------------------
+      - name: Verify GitHub CLI
+        run: gh --version
+
+      # ----------------------------------------
+      # Refresh and securely persist tokens
+      # ----------------------------------------
       - name: Refresh Threads tokens
+        id: refresh
+        env:
+          THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN: ${{ secrets.THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN }}
+          THREADS_EDGE_STUDIO_ACCESS_TOKEN: ${{ secrets.THREADS_EDGE_STUDIO_ACCESS_TOKEN }}
+          THREADS_SECRET_UPDATE_PAT: ${{ secrets.THREADS_SECRET_UPDATE_PAT }}
         run: npm run tokens:refresh
+
+      # ----------------------------------------
+      # Final execution summary
+      # ----------------------------------------
+      - name: Log workflow completion
+        if: ${{ always() }}
+        env:
+          REFRESH_OUTCOME: ${{ steps.refresh.outcome }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          echo "Threads token refresh workflow finished."
+          echo "UTC: $(date -u)"
+          echo "Eastern: $(TZ=America/New_York date)"
+          echo "Refresh step outcome: $REFRESH_OUTCOME"
+          echo "Job status: $JOB_STATUS"
+
+          if [[ "$REFRESH_OUTCOME" == "success" ]]; then
+            echo "Both Threads tokens refreshed and saved."
+          else
+            echo "One or more token refresh operations failed."
+            echo "Review the refresh step logs."
+          fi

@@ -1,53 +1,182 @@
+
 name: Threads Scheduler
 
 on:
   schedule:
-    # Morning posting window: 9:17-9:42 AM Eastern
-    - cron: "17-42/5 9 * * *"
-      timezone: "America/New_York"
+    # Morning checks
+    # EDT: 9:17-9:57 AM = 13:17-13:57 UTC
+    # EST: 9:17-9:57 AM = 14:17-14:57 UTC
+    - cron: "17-57/5 13,14 * * *"
 
-    # Afternoon posting window: 3:02-3:27 PM Eastern
-    - cron: "2-27/5 15 * * *"
-      timezone: "America/New_York"
+    # Afternoon checks
+    # EDT: 3:02-3:57 PM = 19:02-19:57 UTC
+    # EST: 3:02-3:57 PM = 20:02-20:57 UTC
+    - cron: "2-57/5 19,20 * * *"
 
-    # Backup checks: 12:07 PM and 6:07 PM Eastern
-    - cron: "7 12,18 * * *"
-      timezone: "America/New_York"
+    # Midday backup
+    # 12:07 PM Eastern
+    - cron: "7 16,17 * * *"
+
+    # Evening backup
+    # 6:07 PM Eastern
+    - cron: "7 22,23 * * *"
 
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: threads-scheduler
+  cancel-in-progress: false
+
 jobs:
   post-due-threads:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-
-    env:
-      THREADS_GARRETTS_DEV_DESK_USER_ID: ${{ secrets.THREADS_GARRETTS_DEV_DESK_USER_ID }}
-      THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN: ${{ secrets.THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN }}
-      THREADS_EDGE_STUDIO_USER_ID: ${{ secrets.THREADS_EDGE_STUDIO_USER_ID }}
-      THREADS_EDGE_STUDIO_ACCESS_TOKEN: ${{ secrets.THREADS_EDGE_STUDIO_ACCESS_TOKEN }}
+    timeout-minutes: 30
 
     steps:
+      # ----------------------------------------
+      # Check actual Eastern time
+      # ----------------------------------------
+      - name: Validate publishing window
+        id: time-check
+        env:
+          TRIGGER_EVENT: ${{ github.event_name }}
+          TRIGGER_CRON: ${{ github.event.schedule }}
+          RUN_BRANCH: ${{ github.ref_name }}
+          RUN_COMMIT: ${{ github.sha }}
+        run: |
+          echo "Trigger: $TRIGGER_EVENT"
+          echo "Cron: $TRIGGER_CRON"
+          echo "Branch: $RUN_BRANCH"
+          echo "Commit: $RUN_COMMIT"
+          echo "UTC: $(date -u)"
+          echo "Eastern: $(TZ=America/New_York date)"
+
+          HOUR=$(TZ=America/New_York date +%H)
+          MINUTE=$(TZ=America/New_York date +%M)
+
+          HOUR=$((10#$HOUR))
+          MINUTE=$((10#$MINUTE))
+          CURRENT=$((HOUR * 60 + MINUTE))
+
+          # Manual runs bypass the time restriction
+          if [[ "$TRIGGER_EVENT" == "workflow_dispatch" ]]; then
+            echo "Manual run. Publishing allowed."
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Morning: 9:17-9:59 AM
+          # Midday: 12:07-12:59 PM
+          # Afternoon: 3:02-3:59 PM
+          # Evening: 6:07-6:59 PM
+
+          if (( (CURRENT >= 557 && CURRENT < 600) ||
+                (CURRENT >= 727 && CURRENT < 780) ||
+                (CURRENT >= 902 && CURRENT < 960) ||
+                (CURRENT >= 1087 && CURRENT < 1140) )); then
+
+            echo "Inside Eastern publishing window."
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+
+          else
+
+            echo "Outside Eastern publishing window."
+            echo "Skipping scheduled publishing."
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+
+          fi
+
+      # ----------------------------------------
+      # Checkout repository
+      # ----------------------------------------
       - name: Checkout repo
-        uses: actions/checkout@v4
+        if: steps.time-check.outputs.allowed == 'true'
+        uses: actions/checkout@v7
         with:
+          ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      # ----------------------------------------
+      # Setup Node.js
+      # ----------------------------------------
       - name: Setup Node
-        uses: actions/setup-node@v4
+        if: steps.time-check.outputs.allowed == 'true'
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
+          package-manager-cache: false
 
+      # ----------------------------------------
+      # Install dependencies
+      # ----------------------------------------
       - name: Install dependencies
+        if: steps.time-check.outputs.allowed == 'true'
         run: npm install
 
+      # ----------------------------------------
+      # Publish due Threads posts
+      # ----------------------------------------
       - name: Post due Threads posts
-        run: npm run post:due
+        id: publish
+        if: steps.time-check.outputs.allowed == 'true'
+        env:
+          MAX_LATENESS_MINUTES: "60"
+          DRY_RUN: "false"
+          ALLOW_LATE_POSTS: "false"
+          THREADS_GARRETTS_DEV_DESK_USER_ID: ${{ secrets.THREADS_GARRETTS_DEV_DESK_USER_ID }}
+          THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN: ${{ secrets.THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN }}
+          THREADS_EDGE_STUDIO_USER_ID: ${{ secrets.THREADS_EDGE_STUDIO_USER_ID }}
+          THREADS_EDGE_STUDIO_ACCESS_TOKEN: ${{ secrets.THREADS_EDGE_STUDIO_ACCESS_TOKEN }}
+        run: |
+          echo "Publishing check started."
+          echo "Eastern: $(TZ=America/New_York date)"
 
+          # Recheck the time after dependency installation
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+
+            HOUR=$(TZ=America/New_York date +%H)
+            MINUTE=$(TZ=America/New_York date +%M)
+
+            HOUR=$((10#$HOUR))
+            MINUTE=$((10#$MINUTE))
+            CURRENT=$((HOUR * 60 + MINUTE))
+
+            if ! (( (CURRENT >= 557 && CURRENT < 600) ||
+                    (CURRENT >= 727 && CURRENT < 780) ||
+                    (CURRENT >= 902 && CURRENT < 960) ||
+                    (CURRENT >= 1087 && CURRENT < 1140) )); then
+
+              echo "Publishing window has closed."
+              echo "Skipping publication."
+              exit 0
+
+            fi
+
+          fi
+
+          npm run post:due
+
+      # ----------------------------------------
+      # Save updated JSON post statuses
+      # ----------------------------------------
       - name: Commit post status updates
+        if: ${{ !cancelled() && steps.time-check.outputs.allowed == 'true' && (steps.publish.outcome == 'success' || steps.publish.outcome == 'failure') }}
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update Threads post statuses"
           file_pattern: posts/**/*.json
+
+      # ----------------------------------------
+      # Final execution summary
+      # ----------------------------------------
+      - name: Log workflow completion
+        if: ${{ always() }}
+        run: |
+          echo "Threads scheduler finished."
+          echo "UTC: $(date -u)"
+          echo "Eastern: $(TZ=America/New_York date)"
+          echo "Publishing window allowed: ${{ steps.time-check.outputs.allowed }}"
