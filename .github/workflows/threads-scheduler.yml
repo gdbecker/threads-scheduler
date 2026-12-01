@@ -126,7 +126,7 @@ jobs:
         env:
           MAX_LATENESS_MINUTES: "60"
           DRY_RUN: "false"
-          ALLOW_LATE_POSTS: "false"
+          ALLOW_LATE_POSTS: "true"
           THREADS_GARRETTS_DEV_DESK_USER_ID: ${{ secrets.THREADS_GARRETTS_DEV_DESK_USER_ID }}
           THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN: ${{ secrets.THREADS_GARRETTS_DEV_DESK_ACCESS_TOKEN }}
           THREADS_EDGE_STUDIO_USER_ID: ${{ secrets.THREADS_EDGE_STUDIO_USER_ID }}
