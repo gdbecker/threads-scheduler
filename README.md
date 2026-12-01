@@ -1,4 +1,3 @@
-
 # Threads Scheduler
 
 ![Threads Scheduler](https://github.com/gdbecker/threads-scheduler/actions/workflows/threads-scheduler.yml/badge.svg)
