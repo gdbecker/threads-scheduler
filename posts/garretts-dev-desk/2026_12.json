@@ -39,7 +39,9 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "status": "missed",
+    "missed_at": "2026-12-01T23:49:08.328Z",
+    "missed_reason": "Exceeded 60-minute posting limit."
   },
   {
     "id": "briefly-clear-updates-01",
