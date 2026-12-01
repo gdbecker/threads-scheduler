@@ -39,7 +39,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "Sometimes the frustrating part of a home repair starts before anyone picks up a tool.\n\nYou're searching for a manual, wondering whether the warranty is still active, or trying to remember who handled the last repair. A little preparation can make those moments easier.\n\nTry choosing one major appliance today. Find its model number, warranty information, and service history, then put those details in one place.",
+        "threads_creation_id": "18140207743792961",
+        "threads_post_id": "18012917168782653",
+        "posted_at": "2026-12-01T23:57:01.929Z"
+      }
+    ],
+    "posted_at": "2026-12-01T23:57:01.930Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "briefly-clear-updates-01",
