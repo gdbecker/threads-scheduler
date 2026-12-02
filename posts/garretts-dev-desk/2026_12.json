@@ -69,7 +69,18 @@
       }
     ],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "A project update that should take 15 minutes somehow takes an hour. Sound familiar?\n\nA lot of that time goes into figuring out what matters before you even start writing. Briefly helps you organize those scattered notes into a clear, useful brief.\n\nhttps://briefly.garrettsdevdesk.com",
+        "threads_creation_id": "18140286583792961",
+        "threads_post_id": "17968212207218591",
+        "posted_at": "2026-12-02T15:30:40.817Z"
+      }
+    ],
+    "posted_at": "2026-12-02T15:30:40.818Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "briefly-clear-updates-02",
