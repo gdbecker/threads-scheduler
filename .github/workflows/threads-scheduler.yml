@@ -150,9 +150,9 @@ jobs:
                     (CURRENT >= 902 && CURRENT < 960) ||
                     (CURRENT >= 1087 && CURRENT < 1140) )); then
 
-              echo "Publishing window has closed."
-              echo "Skipping publication."
-              exit 0
+              echo "Publishing window has closed, but will publish outstanding posts."
+              # echo "Skipping publication."
+              # exit 0
 
             fi
 
