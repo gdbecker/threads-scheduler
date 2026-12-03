@@ -99,7 +99,18 @@
       }
     ],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "Your next project update is probably hiding in five different places: meeting notes, spreadsheets, messages, deadlines, and your own memory.\n\nGetting everything together is often the hardest part. Briefly gives you a place to turn those scattered details into something useful.\n\nhttps://briefly.garrettsdevdesk.com",
+        "threads_creation_id": "18140331070792961",
+        "threads_post_id": "17961698226272277",
+        "posted_at": "2026-12-03T00:45:08.072Z"
+      }
+    ],
+    "posted_at": "2026-12-03T00:45:08.073Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "budget-snapshot-hoa-clarity-01",
