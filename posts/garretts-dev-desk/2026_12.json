@@ -153,7 +153,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "Most homeowners aren't looking for an accounting lesson when they review their HOA's annual budget.\n\nThey're wondering why dues changed, where their money goes, and whether the association is preparing for future expenses.\n\nA useful budget summary should answer those questions in everyday language.\n\nWhich question do you think HOA boards hear most often about their budgets?",
+        "threads_creation_id": "18140452546792961",
+        "threads_post_id": "18149548843573242",
+        "posted_at": "2026-12-04T01:09:30.846Z"
+      }
+    ],
+    "posted_at": "2026-12-04T01:09:30.846Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "community-minutes-not-a-transcript-01",
