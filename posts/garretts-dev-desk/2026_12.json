@@ -183,7 +183,18 @@
       }
     ],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "Meeting minutes aren't supposed to be a transcript of everything everyone said.\n\nFor HOA boards, nonprofits, and volunteer committees, the real value is preserving what the group considered, decided, and agreed to do next.\n\nI built Community Minutes to make organizing that record a little easier: https://communityminutes.garrettsdevdesk.com",
+        "threads_creation_id": "18140545084792961",
+        "threads_post_id": "18122138591067513",
+        "posted_at": "2026-12-04T17:49:40.087Z"
+      }
+    ],
+    "posted_at": "2026-12-04T17:49:40.088Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "community-minutes-not-a-transcript-02",
