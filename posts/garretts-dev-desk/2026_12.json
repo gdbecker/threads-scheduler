@@ -237,7 +237,18 @@
       }
     ],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "Ever feel like you've made the same decision five times without actually deciding?\n\nOption A feels right on Monday. Option B looks better on Tuesday. By Wednesday, you're researching everything again and wondering why you can't settle on an answer.\n\nSometimes it helps to look underneath the options. Decision Untangler is designed for that kind of reflection: https://decisionuntangler.garrettsdevdesk.com",
+        "threads_creation_id": "18140678866792961",
+        "threads_post_id": "18109085317992764",
+        "posted_at": "2026-12-05T20:18:24.507Z"
+      }
+    ],
+    "posted_at": "2026-12-05T20:18:24.508Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "decision-untangler-hidden-tradeoffs-02",
@@ -250,7 +261,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "Going back and forth on a decision doesn't always mean you need more information.\n\nSometimes you've already considered the practical details several times. Another round of research may bring you back to the same unanswered questions.\n\nTry writing down what you genuinely don't know yet. If the list is short, the difficulty may have more to do with the tradeoffs than the available facts.",
+        "threads_creation_id": "18140678887792961",
+        "threads_post_id": "18152216371573734",
+        "posted_at": "2026-12-05T20:18:47.340Z"
+      }
+    ],
+    "posted_at": "2026-12-05T20:18:47.343Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "notice-writer-calm-violation-notices-01",
