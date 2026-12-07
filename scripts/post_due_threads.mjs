@@ -15,7 +15,7 @@ const BRANCH = process.env.GITHUB_REF_NAME || "main";
 const DRY_RUN = process.env.DRY_RUN === "true";
 const MANUAL_RUN = process.env.GITHUB_EVENT_NAME === "workflow_dispatch";
 
-const ALLOW_LATE_POSTS = MANUAL_RUN && process.env.ALLOW_LATE_POSTS === "true";
+const ALLOW_LATE_POSTS = process.env.ALLOW_LATE_POSTS === "true";
 
 const MAX_LATENESS_MINUTES = Number(process.env.MAX_LATENESS_MINUTES ?? "500");
 
