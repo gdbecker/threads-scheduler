@@ -315,7 +315,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "When writing a violation notice, describe what was observed rather than how frustrating it feels.\n\nWords like \"unsightly\" or \"unacceptable\" can make a message sound personal. Specific details about the condition, location, and applicable requirement give residents something concrete to understand and address.\n\nTry reviewing your next notice for subjective language. Could you replace it with an observable fact?",
+        "threads_creation_id": "18140838505792961",
+        "threads_post_id": "18603194158068593",
+        "posted_at": "2026-12-07T01:33:17.879Z"
+      }
+    ],
+    "posted_at": "2026-12-07T01:33:17.880Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "thinking-lens-changing-perspectives-01",
