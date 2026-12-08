@@ -369,7 +369,18 @@
     ],
     "media": [],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "Have you ever spent an entire afternoon thinking about something, only to realize you're asking yourself the same questions you started with?\n\nMore time doesn't always produce a better perspective. Sometimes we're simply taking another lap around a familiar problem.\n\nTry writing down the question you've been repeating. Then ask yourself whether answering it would actually help you move forward, or whether there's a more useful question to explore.",
+        "threads_creation_id": "18141012754792961",
+        "threads_post_id": "18178736791456617",
+        "posted_at": "2026-12-08T12:04:27.027Z"
+      }
+    ],
+    "posted_at": "2026-12-08T12:04:27.028Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "waf-forgotten-exceptions-01",
