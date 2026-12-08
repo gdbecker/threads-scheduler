@@ -19,7 +19,7 @@ const ALLOW_LATE_POSTS = process.env.ALLOW_LATE_POSTS === "true";
 
 const MAX_LATENESS_MINUTES = Number(process.env.MAX_LATENESS_MINUTES ?? "500");
 
-const MAX_TEXT_LENGTH = 500;
+const MAX_TEXT_LENGTH = 1500;
 const MAX_MEDIA_ITEMS = 10;
 const REQUEST_TIMEOUT_MS = 30_000;
 
