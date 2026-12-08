@@ -399,7 +399,18 @@
       }
     ],
     "alt": [],
-    "status": "queued"
+    "status": "posted",
+    "threads_posts": [
+      {
+        "index": 0,
+        "text": "The things we forget aren't usually the obvious things.\n\nPhone, wallet, and keys have become part of our routine. It's the lunch waiting in the fridge, the paperwork beside the printer, or the gift sitting by the stairs that gets left behind.\n\nI built What Am I Forgetting? to help catch those everyday oversights before they become inconvenient surprises: https://whatamiforgetting.garrettsdevdesk.com",
+        "threads_creation_id": "18141054865792961",
+        "threads_post_id": "18124944487985054",
+        "posted_at": "2026-12-08T18:36:06.957Z"
+      }
+    ],
+    "posted_at": "2026-12-08T18:36:06.958Z",
+    "posted_account": "garretts_dev_desk"
   },
   {
     "id": "waf-forgotten-exceptions-02",
